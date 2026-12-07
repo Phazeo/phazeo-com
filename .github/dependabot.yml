@@ -1,28 +1,27 @@
 version: 2
 
+multi-ecosystem-groups:
+  # Every ecosystem below joins this group: its version updates, majors included, come in one pull request a month.
+  # Security updates are not grouped: each opens at once, outside this schedule.
+  monthly:
+    schedule:
+      interval: monthly
+      time: "06:00"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 3
+
 updates:
   # npm, pnpm and yarn all use the "npm" ecosystem.
   - package-ecosystem: npm
     directory: /
-    schedule:
-      interval: weekly
+    multi-ecosystem-group: monthly
+    patterns: ["*"]
     cooldown:
       default-days: 7 # also covers dependencies pnpm's minimumReleaseAge does not reach (Actions)
-    groups:
-      npm-minor-and-patch:
-        applies-to: version-updates
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-    open-pull-requests-limit: 3
 
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
+    multi-ecosystem-group: monthly
+    patterns: ["*"]
     cooldown:
       default-days: 7
-    groups:
-      github-actions-all:
-        applies-to: version-updates
-        patterns: ["*"]
-    open-pull-requests-limit: 3

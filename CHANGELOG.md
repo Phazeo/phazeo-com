@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Biome 1.9.4 to 2.6.4, configuration migrated
 - Astro 5.18.2 to 7.4.2 (clears all open Astro advisories, including GHSA-26w7-cxv4-gfx2), `@astrojs/react` 7.1.1, `@astrojs/check` 0.9.12
 - Node 24 LTS, set only in `.node-version` (CI reads it; `engines.node` is `24.x`)
-- `.github/dependabot.yml` (npm and github-actions, weekly, grouped, 7-day cooldown)
+- `.github/dependabot.yml` (npm and github-actions in one monthly pull request, 7-day cooldown)
 
 ## [1.0.0] - 2025-01-27
 
