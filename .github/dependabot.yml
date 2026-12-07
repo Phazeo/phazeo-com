@@ -18,6 +18,10 @@ updates:
     patterns: ["*"]
     cooldown:
       default-days: 7 # also covers dependencies pnpm's minimumReleaseAge does not reach (Actions)
+    ignore:
+      # "astro check does not currently support TypeScript 7.0": a planned upgrade once astro check supports it.
+      - dependency-name: "typescript"
+        versions: [">=7"]
 
   - package-ecosystem: github-actions
     directory: /
